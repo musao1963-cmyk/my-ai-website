@@ -1,0 +1,298 @@
+/* ====================================
+   1. リセット & 基本設定
+   ==================================== */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* 未来感のあるフォント指定 */
+    background-color: #121212; /* ダークモードの背景色 */
+    color: #f0f0f0; /* 明るい文字色 */
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* サイト全体のリンク色をネオンカラーに */
+a {
+    color: #00bcd4; /* シアンネオン */
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: #ff00ff; /* マウスオーバーでマゼンタネオンに変化 */
+}
+
+/* ====================================
+   2. ヒーローセクション（トップ画面）
+   ==================================== */
+.hero {
+    height: 160vh; /* 画面の高さの65%に調整 (コンパクト化) */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    padding: 20px;
+    padding-top: 70px; /* ヘッダーの高さ分、コンテンツを下にずらす */
+    
+    /* リアルな写真調を想定した背景の設定 */
+    background: 
+        linear-gradient(rgba(18, 18, 18, 0.7), rgba(0, 188, 212, 0.3)), /* 上にダークとネオンのグラデーションを重ねる */
+        url('hero-image.png') center/cover no-repeat fixed; /* 以前の画像を使用、中央配置で画面いっぱいに */
+}
+
+/* メインタイトル (h1) */
+.hero h1 {
+    font-size: 3.5em; /* フォントサイズを少し小さく (コンパクト化) */
+    font-weight: 800; /* 極太 */
+    color: white;
+    text-shadow: 0 0 10px #00bcd4, 0 0 20px #00bcd4; /* ネオン効果の影 */
+    margin-bottom: 20px;
+}
+
+/* キャッチコピー (h2) */
+.hero h2 {
+    font-size: 1.5em; /* フォントサイズを少し小さく (コンパクト化) */
+    color: #ff00ff; /* マゼンタネオン */
+    font-weight: 300;
+    margin-bottom: 30px; /* マージンを少し減らす (コンパクト化) */
+}
+
+/* ====================================
+   3. ヘッダー (固定ナビゲーション)
+   ==================================== */
+.main-header {
+    position: fixed; /* これがヘッダーを画面に固定する魔法！ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(18, 18, 18, 0.95); /* 半透明のダーク背景 */
+    backdrop-filter: blur(5px); /* 背景を少しぼかして未来感を出す */
+    z-index: 1000; /* 他のコンテンツの上に表示させる */
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.3); /* ネオンの光を下端に */
+}
+
+.main-header .container {
+    display: flex; /* 要素を横並びにする */
+    justify-content: space-between; /* 左右に要素を配置 (ロゴとナビ) */
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.main-header .logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #ff00ff; /* ロゴをマゼンタネオンに */
+}
+
+.main-header nav ul {
+    list-style: none; /* リストの点（・）を消す */
+    padding: 0;
+    margin: 0;
+    display: flex; /* メニュー項目を横並びにする */
+}
+
+.main-header nav li {
+    margin-left: 30px;
+}
+
+.main-header nav a {
+    color: #f0f0f0;
+    font-size: 1em;
+    font-weight: 500;
+    padding: 5px 0;
+    transition: color 0.3s;
+}
+
+.main-header nav a:hover {
+    color: #00bcd4; /* ホバーでシアンネオンに変化 */
+}
+
+
+/* ====================================
+   4. ボタン（CTA）
+   ==================================== */
+.hero .cta-button {
+    display: inline-block;
+    padding: 18px 50px;
+    background: linear-gradient(90deg, #00bcd4, #ff00ff); /* ネオンカラーのグラデーション */
+    color: white;
+    text-decoration: none;
+    border-radius: 4px; /* 角はシャープに (大胆) */
+    font-size: 1.3em;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 0 15px rgba(0, 188, 212, 0.6); /* 強力なネオンの光 */
+    transition: all 0.3s ease;
+}
+
+.hero .cta-button:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 255, 0.8), 0 0 5px rgba(0, 188, 212, 0.8); /* ホバーで光を強調 */
+    transform: translateY(-3px);
+    background: linear-gradient(90deg, #ff00ff, #00bcd4); /* グラデーションの反転 */
+}
+
+/* ====================================
+   5. サイトの目的/コンセプトセクション
+   ==================================== */
+.about-us {
+    background-color: #1a1a1a; /* ダークグレーの背景 */
+    padding: 40px 0; /* 上下のパディングを減らす (コンパクト化) */
+    text-align: center;
+}
+
+.about-us h2 {
+    font-size: 2em; /* フォントサイズを少し小さく (コンパクト化) */
+    color: #00bcd4; /* シアンネオン */
+    margin-bottom: 20px; /* マージンを減らす (コンパクト化) */
+    font-weight: 700;
+}
+
+.about-us p {
+    max-width: 800px;
+    margin: 0 auto 15px auto; /* マージンを減らす (コンパクト化) */
+    font-size: 1em; /* フォントサイズを少し小さく (コンパクト化) */
+    line-height: 1.8;
+}
+
+/* ====================================
+   6. 作成ステップの紹介セクション
+   ==================================== */
+.steps {
+    background-color: #121212; /* メインのダーク背景 */
+    padding: 60px 0; /* 上下のパディングを減らす (コンパクト化) */
+    text-align: center;
+}
+
+.steps h2 {
+    font-size: 2.5em; /* フォントサイズを少し小さく (コンパクト化) */
+    color: #ff00ff; /* マゼンタネオン */
+    margin-bottom: 40px; /* マージンを減らす (コンパクト化) */
+    font-weight: 800;
+}
+
+.step-grid {
+    display: flex;
+    justify-content: space-around;
+    gap: 30px; /* アイテム間の隙間 */
+    flex-wrap: wrap; /* 小さい画面で折り返す */
+}
+
+.step-item {
+    background-color: #2a2a2a; /* カードの背景色 */
+    padding: 30px 20px; /* カード内のパディングを減らす (コンパクト化) */
+    border-radius: 10px;
+    flex: 1; /* 横幅を均等に */
+    min-width: 280px; /* 最小幅 */
+    max-width: 350px; /* 最大幅 */
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.2); /* ネオンの光 */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.step-item:hover {
+    transform: translateY(-10px); /* ホバーで少し浮き上がる */
+    box-shadow: 0 0 30px rgba(255, 0, 255, 0.4); /* ホバーで光を強調 */
+}
+
+.step-item h3 {
+    font-size: 1.5em; /* フォントサイズを少し小さく (コンパクト化) */
+    color: #00bcd4; /* シアンネオン */
+    margin-bottom: 15px; /* マージンを減らす (コンパクト化) */
+    font-weight: 700;
+}
+
+.step-item h3 span { /* ステップ番号のスタイル */
+    color: #ff00ff; /* マゼンタネオン */
+    font-size: 1.2em;
+    margin-right: 10px;
+}
+
+.step-item p {
+    font-size: 1em;
+    color: #d0d0d0;
+    line-height: 1.7;
+}
+/* ====================================
+   3.5 お問い合わせフォーム（CONTACT）
+   ==================================== */
+.contact-form {
+    padding: 80px 20px; /* 上下の余白 */
+    background-color: #121212; /* ダークテーマに合わせた背景 */
+    color: #f0f0f0; /* 文字色を明るく */
+    text-align: center;
+}
+
+.contact-form h2 {
+    color: #00bcd4; /* ネオンカラー */
+    margin-bottom: 20px;
+    font-size: 2.5em;
+    text-shadow: 0 0 5px #00bcd4, 0 0 10px #00bcd4; /* ネオンの光 */
+}
+
+.contact-form p {
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+.contact-form form {
+    max-width: 600px; /* フォームの最大幅を制限 */
+    margin: 0 auto; /* 中央寄せ */
+    text-align: left; /* ラベルと入力欄を左寄せに */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+    color: #00bcd4; /* ラベルもネオンカラー */
+    text-transform: uppercase;
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #00bcd4; /* ネオンカラーの枠線 */
+    background-color: #212121; /* 少し濃い背景色 */
+    color: #f0f0f0;
+    border-radius: 5px;
+    box-sizing: border-box; /* パディングを幅の内側に含める */
+    transition: all 0.3s ease;
+}
+
+.form-group textarea {
+    resize: vertical; /* 縦方向のみリサイズ可能 */
+}
+
+/* フォーカス時のネオン効果 */
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #ff007f; /* フォーカスでネオンピンクに変化 */
+    box-shadow: 0 0 8px #ff007f;
+}
+
+/* 送信ボタンのスタイル（既存のCTAボタンを再利用） */
+.contact-form .cta-button {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    margin-top: 30px;
+    font-size: 1.2em;
+    cursor: pointer;
+    text-align: center;
+}
+/* ====================================
+   7. フッター
+   ==================================== */
+footer {
+    background-color: #000; /* より濃い黒 */
+    padding: 20px 0;
+    font-size: 0.9em;
+    border-top: 1px solid #333;
+}
